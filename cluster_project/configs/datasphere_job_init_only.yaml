@@ -1,0 +1,31 @@
+name: yanus-datasphere-init-only
+desc: Preflight initialization of the JANUS Molformer runtime in DataSphere Jobs.
+cmd: >
+  bash -lc '
+  cd /home/jupyter/datasphere/project/datasphere_repo &&
+  python scripts/janus_molformer_datasphere.py
+  --mode smoke
+  --init-only
+  --checkpoint-path /home/jupyter/datasphere/project/checkpoints/molformer_best.pth
+  --qm9-json-path /home/jupyter/datasphere/project/data/qm9_opt_clear_xtb_e_gap_mu.json
+  --start-population /home/jupyter/datasphere/project/inputs/start_smiles.txt
+  --xtb-executable /home/jupyter/datasphere/project/bin/xtb
+  --shared-cache /home/jupyter/datasphere/project/cache/results.jsonl
+  --run-name datasphere_init_only
+  --work-root /home/jupyter/datasphere/project/runs/datasphere
+  --cuda-visible-devices 0
+  --xtb-threads 4
+  --openblas-threads 1
+  '
+env:
+  python:
+    type: manual
+    version: 3.11
+    requirements-file: /home/jupyter/datasphere/project/datasphere_repo/cluster_project/configs/datasphere_requirements.txt
+flags:
+  - attach-project-disk
+cloud-instance-types:
+  - g1.1
+outputs:
+  - /home/jupyter/datasphere/project/runs/datasphere/datasphere_init_only/datasphere_run_info.json
+  - /home/jupyter/datasphere/project/runs/datasphere/datasphere_init_only/progress_summary.json

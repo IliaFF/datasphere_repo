@@ -1,0 +1,10 @@
+numpy
+pandas
+scipy
+ase
+selfies
+torch
+transformers
+rdkit
+torchani
+janus-ga
